@@ -1,8 +1,8 @@
 <script setup>
 import { ref } from 'vue';
 import MenuButton from './components/MenuButton.vue';
-import SideMenu from './views/SideMenu.vue';
-import TopBar from './views/TopBar.vue';
+import SideMenu from './components/SideMenu.vue';
+import TopBar from './components/TopBar.vue';
 
 const selectedOption = ref('Clients')
 </script>
