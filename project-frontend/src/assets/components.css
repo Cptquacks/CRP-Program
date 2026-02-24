@@ -21,3 +21,41 @@ button.side-menu.selected {
     background-color: color-mix(in srgb, var(--color-green-300), transparent 80%);
     box-shadow: var(--shadow-md);
 }
+
+button.notification-bell {
+    transition: all .8s cubic-bezier(0.075, 0.82, 0.165, 1);
+
+    background-color: var(--vt-c-black-mute);
+    padding: .3rem .5rem;
+    border-radius: 100%;
+    border: 1px solid transparent;
+}
+
+button.notification-bell:hover {
+    border: 1px solid color-mix(in srgb, var(--vt-c-black-mute) 90%, white);
+}
+
+button.notification-bell.selected {
+    background-color: color-mix(in srgb, var(--color-green-300), transparent 80%);
+    border: 1px solid color-mix(in srgb, var(--color-green-300), transparent 70%);
+}
+
+button.notification-bell #icon {
+    transition: all .5s cubic-bezier(0.075, 0.82, 0.165, 1);
+}
+
+button.notification-bell.selected #icon {
+    transform: rotate(-15deg);
+}
+
+button.notification-bell #counter {
+    position: absolute;
+    top: 1.4rem;
+    right: .5rem;
+    padding: 0 .55rem;
+    border-radius: 100%;
+
+    scale: .8;
+    color: white;
+    background-color: var(--color-red-600);
+}

@@ -1,4 +1,6 @@
 <script setup>
+import NotificaitonBell from '@/components/NotificaitonBell.vue';
+
 </script>
 
 <template>
@@ -8,7 +10,7 @@
         </h2>
 
         <div>
-            <span>Bell placeholder</span>
+            <NotificaitonBell/>
         </div>
     </nav>
 </template>
