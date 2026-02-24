@@ -1,0 +1,23 @@
+button.side-menu {
+    transition: all .5s cubic-bezier(0.075, 0.82, 0.165, 1);
+    display: flex;
+    justify-content: start;
+    align-items: center;
+
+    gap: .5rem;
+    width: -webkit-fill-available;
+    font-size: 20px;
+    font-weight: 700;
+    
+    padding: .5rem 2rem;
+}
+
+button.side-menu:hover {
+    background-color: var(--vt-c-black-mute);
+}
+
+button.side-menu.selected {
+    color: var(--color-green-300);
+    background-color: color-mix(in srgb, var(--color-green-300), transparent 80%);
+    box-shadow: var(--shadow-md);
+}
