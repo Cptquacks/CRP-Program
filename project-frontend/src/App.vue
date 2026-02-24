@@ -4,7 +4,7 @@ import MenuButton from './components/MenuButton.vue';
 import SideMenu from './views/SideMenu.vue';
 import TopBar from './views/TopBar.vue';
 
-const selectedOption = ref('Test')
+const selectedOption = ref('Clients')
 </script>
 
 <template class="flex flex-col">
@@ -17,7 +17,7 @@ const selectedOption = ref('Test')
         >
             <MenuButton icon="user" label="Clients" />
             <MenuButton icon="store" label="Providers" />
-            <MenuButton icon="handshake" label="Relations" />
+            <MenuButton icon="handshake-simple" label="Relations" />
         </SideMenu>
 
         <main class="flex-1">
