@@ -21,7 +21,6 @@ const selectedOption = ref('Clients')
         </SideMenu>
 
         <main class="flex-1">
-            <p>aaa</p>
         </main>
     </div>
 
