@@ -20,8 +20,7 @@ const selectedOption = ref('Clients')
             <MenuButton icon="handshake-simple" label="Relations" />
         </SideMenu>
 
-        <main class="flex-1">
-        </main>
+        <RouterView class="flex-1"/>
     </div>
 
 </template>

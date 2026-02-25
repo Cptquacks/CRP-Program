@@ -1,4 +1,5 @@
 <script setup>
+import router from '@/router';
 import { provide, ref, watch } from 'vue';
 
     const props = defineProps({
@@ -16,6 +17,7 @@ import { provide, ref, watch } from 'vue';
     const selectedOption = (option) => {
         selected.value = option,
         emit('update:modelValue', option)
+        router.push(option.toLowerCase())
     }
 
     provide('sideMenu', {
