@@ -10,10 +10,18 @@ class Client extends Model
 {
     use HasFactory;
 
+    protected $table = 'clients';
+
     protected $fillable = [
-        'name',
+        'name' ,
         'email',
         'phone',
+    ];
+
+    protected $casts = [
+        'name'  => 'string' ,
+        'email' => 'string' ,
+        'phone' => 'integer',
     ];
 
     public function providers(): BelongsToMany {

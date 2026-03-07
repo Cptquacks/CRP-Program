@@ -8,10 +8,19 @@ use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 
 class Provider extends Model
 {
+
+    protected $table = 'providers';
+
     protected $fillable = [
         'name',
         'email',
         'phone',
+    ];
+
+    protected $casts = [
+        'name'  => 'string' ,
+        'email' => 'string' ,
+        'phone' => 'integer',
     ];
 
     public function clients(): BelongsToMany {

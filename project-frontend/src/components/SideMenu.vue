@@ -1,29 +1,41 @@
 <script setup>
 import router from '@/router';
-import { provide, ref, watch } from 'vue';
+import { onMounted, provide, ref, watch } from 'vue';
 
-    const props = defineProps({
-        modelValue: { type: String, default: ''},
-    })
 
-    const emit = defineEmits(['update:modelValue'])
+// Defining the base for the component
+const props = defineProps({
+    modelValue: { type: String, default: '' },
+})
+const emit = defineEmits(['update:modelValue'])
 
-    const selected = ref(props.modelValue)
 
-    watch(() => props.modelValue, (newValue) => {
-        selected.value = newValue
-    })
+const selected = ref(props.modelValue.toLowerCase())
 
-    const selectedOption = (option) => {
-        selected.value = option,
-        emit('update:modelValue', option)
-        router.push(option.toLowerCase())
-    }
+// Here we push the default selected route at the parent component
+// So we can start at /clients
+onMounted(() => {
+    router.push(selected.value)
+})
 
-    provide('sideMenu', {
-        selected,
-        selectedOption
-    })
+// when the model value changes we set the new model value into the component
+// local scope
+watch(() => props.modelValue, (newValue) => {
+    selected.value = newValue
+})
+
+
+const selectedOption = (option) => {
+    selected.value = option
+
+    emit('update:modelValue', option)
+    router.push(option.toLowerCase())
+}
+
+provide('sideMenu', {
+    selected,
+    selectedOption
+})
 
 </script>
 

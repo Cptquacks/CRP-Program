@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Provider;
 use Illuminate\Http\Request;
 
 class ProviderController extends Controller
@@ -11,7 +12,7 @@ class ProviderController extends Controller
      */
     public function index()
     {
-        //
+        return response()->json(Provider::with('clients')->get());
     }
 
     /**
@@ -19,7 +20,14 @@ class ProviderController extends Controller
      */
     public function store(Request $request)
     {
-        //
+        $data = $request->validate([
+            'name'  => 'required|string',
+            'email' => 'required|email|unique:providers',
+            'phone' => 'required|string',
+        ]);
+
+        $provider = Provider::create($data);
+        return response()->json($provider, 201);
     }
 
     /**
@@ -27,7 +35,8 @@ class ProviderController extends Controller
      */
     public function show(string $id)
     {
-        //
+        $provider = Provider::with('clients')->findOrFail($id);
+        return response()->json($provider);
     }
 
     /**
@@ -35,7 +44,15 @@ class ProviderController extends Controller
      */
     public function update(Request $request, string $id)
     {
-        //
+        $provider = Provider::findOrFail($id);
+        $data   = $request->validate([
+            'name'  => 'required|string',
+            'email' => 'required|unique:providers,email,' . $provider->id,
+            'phone' => 'required|string',
+        ]);
+
+        $provider->update($data);
+        return response()->json($provider);
     }
 
     /**
@@ -43,6 +60,9 @@ class ProviderController extends Controller
      */
     public function destroy(string $id)
     {
-        //
+        $provider = Provider::findOrFail($id);
+        $provider->delete();
+        return response()->json(['message' => 'Provider deleted']);
+
     }
 }
