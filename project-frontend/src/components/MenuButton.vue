@@ -2,8 +2,8 @@
 import { inject, computed } from 'vue';
 
 const props = defineProps({
-    label      : {type: String , default: ''},
-    icon       : {type: String , default: null},
+    label: { type: String, default: '' },
+    icon: { type: String, default: null },
 })
 
 const sideMenu = inject('sideMenu', null)
@@ -12,7 +12,7 @@ const isSelected = computed(() => {
 })
 
 const handleSelection = () => {
-    if (sideMenu) 
+    if (sideMenu)
         sideMenu.selectedOption(props.label)
     else
         emit('onSelect', props.label)
@@ -25,15 +25,8 @@ const emit = defineEmits([
 </script>
 
 <template v-if="label.length != 0">
-    <button 
-        :class="`side-menu ${isSelected ? 'selected' : ''}`" 
-        @click="handleSelection"
-    >
-        <FontAwesomeIcon 
-            v-if="icon" 
-            :icon="['fas', props.icon]" 
-            size="lg" 
-        />
+    <button :class="`side-menu ${isSelected ? 'selected' : ''}`" @click="handleSelection">
+        <FontAwesomeIcon v-if="icon" :icon="['fas', props.icon]" size="lg" />
 
         {{ props.label }}
     </button>

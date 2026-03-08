@@ -1,24 +1,24 @@
 <script setup>
 import { faUser } from '@fortawesome/free-solid-svg-icons';
 import { FontAwesomeIcon } from '@fortawesome/vue-fontawesome';
-import { ref } from 'vue';
 
-
-const isSelected = ref(false);
-
-// const handleSelection = () => {
-//     isSelected.value = !isSelected.value.valueOf()
-// }
+const props = defineProps({
+    name: { type: String, default: 'Client' },
+    phone: { type: Number, default: null },
+    email: { type: String, default: null },
+})
 
 </script>
 
 <template>
-    <div :class="'client-item ' + (isSelected.valueOf() ? 'selected' : '') +
-        ' flex flex-row items-center gap-2 self-stretch! px-8 py-2'
+    <div :class="'client-item' +
+        'flex flex-row items-center gap-2 self-stretch! px-8 py-2'
         " @click="handleSelection">
+
         <FontAwesomeIcon :icon="faUser" size="2x" />
         <h1 class="text-xl!">
-            Client
+            {{ props.name }}
         </h1>
+
     </div>
 </template>
