@@ -35,9 +35,9 @@ onMounted(() => {
                 <h3 class="text-2xl">Could not display items.</h3>
             </div>
 
-            <ClientItem v-for="client in clientsArray" :key="client.id" :name="client.name" :email="client.email"
-                :phone="client.phone" />
+            <ClientItem class="client-item flex lfex-row p-4!" v-for="client in clientsArray" :key="client.id"
+                :name="client.name" :email="client.email" :phone="client.phone" />
         </ItemsList>
-        <ClientForm />
+        <ClientForm @client-submited="fetchClients" />
     </main>
 </template>

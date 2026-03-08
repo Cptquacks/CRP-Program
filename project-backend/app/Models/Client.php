@@ -26,7 +26,7 @@ class Client extends Model
 
     public function providers(): BelongsToMany {
         return $this
-            ->belongsToMany(Provider::class, 'client-provider')
+            ->belongsToMany(Provider::class, 'client_provider')
             ->withPivot('startDate', 'isActive')
             ->withTimestamps()
         ;

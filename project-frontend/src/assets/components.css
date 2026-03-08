@@ -1,5 +1,5 @@
 /*
-    As this app is a tiny app for a portfolio project 
+    As this app is a tiny app for a portfolio project
     the css components are contained within this file
 
 */
@@ -28,7 +28,7 @@ button.side-menu {
     width: -webkit-fill-available;
     font-size: 20px;
     font-weight: 700;
-    
+
     padding: .5rem 2rem;
 }
 
@@ -114,13 +114,13 @@ div.client-item.selected {
 /* client creation form componente */
 
 
-div.client-form {
+form.client-form {
     border-radius: 5mm;
     margin: 2rem 0;
     padding: 1.5rem;
 }
 
-div.client-form input {
+form.client-form input {
     transition: all .8s cubic-bezier(0.075, 0.82, 0.165, 1);
     background-color: var(--vt-c-black-mute);
     border-radius: 2mm;
@@ -129,7 +129,7 @@ div.client-form input {
     border: 1px solid color-mix(in srgb, var(--vt-c-black-mute)90%, white);
 }
 
-div.client-form input:focus {
+form.client-form input:focus {
     background-color: color-mix(in srgb, var(--color-green-300), transparent 80%);
     border: 1px solid color-mix(in srgb, var(--color-green-300), transparent 70%);
 }
