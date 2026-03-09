@@ -2,11 +2,11 @@
 import { onMounted, ref } from 'vue';
 import axios from 'axios';
 
-import ClientForm from '@/components/ClientForm.vue';
 import ClientItem from '@/components/ClientItem.vue';
 import ItemsList from '@/components/ItemsList.vue';
 import { FontAwesomeIcon } from '@fortawesome/vue-fontawesome';
 import { faSadCry } from '@fortawesome/free-solid-svg-icons';
+import SubmitForm from '@/components/SubmitForm.vue';
 
 const clientsArray = ref([])
 const selectedClients = ref(new Set())
@@ -68,6 +68,6 @@ onMounted(() => {
                 :client="client" :selected="selectedClients.has(client.id)" @selected="handleSelection" />
 
         </ItemsList>
-        <ClientForm @client-submited="fetchClients" />
+        <SubmitForm :title="'Client'" :url="'clients'" @form-submited="fetchClients" />
     </main>
 </template>

@@ -132,13 +132,13 @@ div.client-item.selected {
 /* client creation form componente */
 
 
-form.client-form {
+form {
     border-radius: 5mm;
     margin: 2rem 0;
     padding: 1.5rem;
 }
 
-form.client-form input {
+form input {
     transition: all .8s cubic-bezier(0.075, 0.82, 0.165, 1);
     background-color: var(--vt-c-black-mute);
     border-radius: 2mm;
@@ -147,7 +147,7 @@ form.client-form input {
     border: 1px solid color-mix(in srgb, var(--vt-c-black-mute)90%, white);
 }
 
-form.client-form input:focus {
+form input:focus {
     background-color: color-mix(in srgb, var(--color-green-300), transparent 80%);
     border: 1px solid color-mix(in srgb, var(--color-green-300), transparent 70%);
 }
