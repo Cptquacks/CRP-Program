@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Client;
+use App\Models\Provider;
 use Illuminate\Http\Request;
 
 use function Symfony\Component\Clock\now;
@@ -77,6 +78,13 @@ class ClientController extends Controller
             'isActive'   => 'boolean',
         ]);
 
+        if ($client->providers()->where('provider_id', $data['providerID'])->exists()) {
+
+            return response()->json([
+                'message' => 'This relation alredy exists'
+            ], 422);
+        }
+
         $client->providers()->attach(
             $data['providerID'],
             [
@@ -86,6 +94,11 @@ class ClientController extends Controller
         );
 
         return response()->json($client->load('providers'));
+    }
+
+    public function detachProvider(Client $client, Provider $provider) {
+        $client->providers()->detach($provider->id);
+        return response()->json(['message' => 'Relation deleted']);
     }
 }
 
