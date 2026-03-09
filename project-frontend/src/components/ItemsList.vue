@@ -3,7 +3,8 @@ import { faTrash } from '@fortawesome/free-solid-svg-icons';
 import { FontAwesomeIcon } from '@fortawesome/vue-fontawesome';
 
 const props = defineProps({
-    title: { type: String, default: 'List' }
+    title: { type: String, default: 'List' },
+    trashCan: { type: Boolean, default: true }
 })
 
 const emits = defineEmits([
@@ -22,7 +23,7 @@ const handleDeletion = () => {
             <h3 class="font-bold! text-2xl">
                 {{ props.title }}
             </h3>
-            <button class="trash-button" @click="handleDeletion">
+            <button class="trash-button" @click="handleDeletion" v-if="trashCan">
                 <font-awesome-icon :icon="faTrash" size="lg" />
             </button>
         </div>

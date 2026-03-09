@@ -2,11 +2,11 @@
 import { onMounted, ref } from 'vue';
 import axios from 'axios';
 
-import ClientItem from '@/components/ClientItem.vue';
 import ItemsList from '@/components/ItemsList.vue';
 import { FontAwesomeIcon } from '@fortawesome/vue-fontawesome';
 import { faSadCry } from '@fortawesome/free-solid-svg-icons';
 import SubmitForm from '@/components/SubmitForm.vue';
+import ListItem from '@/components/ListItem.vue';
 
 const clientsArray = ref([])
 const selectedClients = ref(new Set())
@@ -64,8 +64,8 @@ onMounted(() => {
                 <h3 class="text-2xl">Could not display items.</h3>
             </div>
 
-            <ClientItem class="client-item flex lfex-row p-4!" v-for="client in clientsArray" :key="client.id"
-                :client="client" :selected="selectedClients.has(client.id)" @selected="handleSelection" />
+            <ListItem class="listed-item flex lfex-row p-4!" v-for="client in clientsArray" :key="client.id"
+                :data="client" :selected="selectedClients.has(client.id)" @selected="handleSelection" />
 
         </ItemsList>
         <SubmitForm :title="'Client'" :url="'clients'" @form-submited="fetchClients" />

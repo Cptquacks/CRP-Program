@@ -4,6 +4,11 @@
 
 */
 
+hr.separator {
+    width: -webkit-fill-available;
+    opacity: .3;
+}
+
 button.normal {
     transition: all .8s cubic-bezier(0.075, 0.82, 0.165, 1);
     background-color: color-mix(in srgb, var(--color-green-300), transparent 80%);
@@ -103,7 +108,8 @@ button.trash-button:hover {
 
 
 /* client item component */
-div.client-item {
+div.listed-item {
+    list-style: none;
     transition: all .8s cubic-bezier(0.075, 0.82, 0.165, 1);
 
     cursor: pointer;
@@ -112,17 +118,17 @@ div.client-item {
     border: 1px solid transparent;
 }
 
-div.client-item:hover {
+div.listed-item:hover {
     background-color: var(--vt-c-black-mute);
     border: 1px solid color-mix(in srgb, var(--vt-c-black-mute)90%, white);
 }
 
-div.client-item.unavailable {
+div.listed-item.unavailable {
     background-color: color-mix(in srgb, var(--color-green-300), transparent 80%);
     border: 1px dashed color-mix(in srgb, var(--color-green-300), transparent 70%);
 }
 
-div.client-item.selected {
+div.listed-item.selected {
     background-color: color-mix(in srgb, var(--color-green-300), transparent 80%);
     border: 1px solid color-mix(in srgb, var(--color-green-300), transparent 70%);
     box-shadow: var(--shadow-lg);
