@@ -69,6 +69,6 @@ onMounted(() => {
                 @selected="handleSelection" />
 
         </ItemsList>
-        <SubmitForm :title="'Provider'" :url="'providers'" @client-submited="fetchProviders" />
+        <SubmitForm :title="'Provider'" :url="'providers'" @form-submited="fetchProviders" />
     </main>
 </template>

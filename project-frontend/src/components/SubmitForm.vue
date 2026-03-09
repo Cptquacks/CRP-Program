@@ -40,7 +40,7 @@ const emits = defineEmits([
 </script>
 <template>
     <form @submit.prevent="submitForm" class="flex flex-col bg-(--vt-c-black-soft) gap-2! h-min items-center">
-        <p class="font-bold! text-2xl mb-1.5!">{{ props.title }} form</p>
+        <h1 class="font-bold! text-2xl mb-1.5!">{{ props.title }} form</h1>
 
         <div class="flex flex-row gap-1! items-center">
             <FontAwesomeIcon :icon="faUser" size="xl" />

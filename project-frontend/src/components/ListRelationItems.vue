@@ -1,6 +1,8 @@
 <script setup>
-import { faArrowsDownToPeople, faEllipsisH, faStore } from '@fortawesome/free-solid-svg-icons';
+import { faArrowsDownToPeople, faEllipsisH, faMinus, faStore, faTrash } from '@fortawesome/free-solid-svg-icons';
 import { FontAwesomeIcon } from '@fortawesome/vue-fontawesome';
+import { ref } from 'vue';
+import ListItem from './ListItem.vue';
 
 
 const props = defineProps({
@@ -9,9 +11,24 @@ const props = defineProps({
     },
 })
 
+const relationsSelected = ref(new Set())
+const relationsExpanded = ref(false)
+
+const handleExpand = () => {
+    relationsExpanded.value = !relationsExpanded.value
+}
+
+const handleSelection = (id) => {
+    if (relationsSelected.value.has(id)) {
+        relationsSelected.value.delete(id)
+        return
+    }
+    relationsSelected.value.add(id)
+}
+
 </script>
 <template>
-    <div :class="'listed-item ' + 'flex flex-col items-start gap-2 self-stretch! px-4 py-2'">
+    <div :class="'relation-item ' + 'flex flex-col items-start gap-2 self-stretch! px-4 py-2'">
 
         <div class="flex flex-row items-center gap-3">
 
@@ -30,13 +47,24 @@ const props = defineProps({
         <hr class="separator">
         <div class="flex flex-col self-stretch">
             <div class="flex flex-row items-center px-1 justify-between">
+
                 <div class="flex flex-row items-center gap-1 justify-between">
                     <FontAwesomeIcon :icon="faArrowsDownToPeople" size="sm" />
                     <p class="opacity-50">Relations: {{ props.data.clients.length }}</p>
                 </div>
 
-                <button class="normal rounded-full p-1">
-                    <FontAwesomeIcon :icon="faEllipsisH" size="lg" />
+                <button class="normal rounded-full p-1" @click="handleExpand">
+                    <FontAwesomeIcon :icon="(relationsExpanded ? faMinus : faEllipsisH)" size="lg" />
+                </button>
+
+            </div>
+
+            <div v-if="relationsExpanded" class="flex flex-col self-stretch mt-4! gap-1">
+                <ListItem class="listed-item flex flex-row p-4!" v-for="client in props.data.clients" :key="client.id"
+                    :data="client" :selected="relationsSelected.has(client.id)" @selected="handleSelection" />
+
+                <button class="trash-button self-end mt-4!">
+                    <FontAwesomeIcon :icon="faTrash" size="xl" />
                 </button>
             </div>
         </div>

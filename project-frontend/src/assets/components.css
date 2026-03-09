@@ -107,8 +107,9 @@ button.trash-button:hover {
 
 
 
-/* client item component */
-div.listed-item {
+/* listed item and relation item components */
+div.listed-item,
+div.relation-item {
     list-style: none;
     transition: all .8s cubic-bezier(0.075, 0.82, 0.165, 1);
 
@@ -134,6 +135,13 @@ div.listed-item.selected {
     box-shadow: var(--shadow-lg);
 }
 
+div.relation-item {
+    cursor: default;
+}
+
+div.relation-item div.listed-item:not(.selected) {
+    background-color: var(--vt-c-black-mute);
+}
 
 /* client creation form componente */
 
@@ -154,6 +162,19 @@ form input {
 }
 
 form input:focus {
+    background-color: color-mix(in srgb, var(--color-green-300), transparent 80%);
+    border: 1px solid color-mix(in srgb, var(--color-green-300), transparent 70%);
+}
+
+select {
+    transition: all .8s cubic-bezier(0.075, 0.82, 0.165, 1);
+    padding: .15rem .5rem;
+    background-color: var(--vt-c-black-mute);
+    border-radius: .8mm;
+    border: 1px solid color-mix(in srgb, var(--vt-c-black-mute)90%, white);
+}
+
+select:focus {
     background-color: color-mix(in srgb, var(--color-green-300), transparent 80%);
     border: 1px solid color-mix(in srgb, var(--color-green-300), transparent 70%);
 }
