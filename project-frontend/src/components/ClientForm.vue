@@ -16,6 +16,12 @@ const submitClient = async () => {
         .then(res => {
             console.table(res.data)
             emits('client-submited')
+
+            formData.value = {
+                name: '',
+                phone: '',
+                email: '',
+            }
         })
         .catch(error =>
             console.error('An error ocurred when POST to /clients:' + error)

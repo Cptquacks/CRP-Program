@@ -25,9 +25,14 @@ const handleSelection = () => {
         " @click="handleSelection">
 
         <FontAwesomeIcon :icon="faUser" size="2x" />
-        <h1 class="text-xl!">
-            {{ props.client.name }}
-        </h1>
+        <div class="flex flex-col">
+            <h1 class="text-xl!">
+                {{ props.client.name }}
+            </h1>
+            <p class="opacity-50">
+                {{ props.client.email }}
+            </p>
+        </div>
 
     </div>
 </template>

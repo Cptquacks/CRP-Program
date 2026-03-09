@@ -55,7 +55,7 @@ onMounted(() => {
 
 <template>
     <main class="flex flex-row justify-between w-max h-min!">
-        <ItemsList class="flex-1 px-30! py-4" @delete-clicked="deleteClients">
+        <ItemsList class="flex-1 px-30! py-4" title="Clients" @delete-clicked="deleteClients">
 
             <div class="not-found
             flex flex-col items-center justify-center
