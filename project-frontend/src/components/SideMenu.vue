@@ -1,5 +1,6 @@
 <script setup>
 import router from '@/router';
+import { capitalize } from '@/utils/stringUtils';
 import { onMounted, provide, ref, watch } from 'vue';
 
 
@@ -41,6 +42,6 @@ provide('sideMenu', {
 
 <template>
     <div class="side-menu">
-        <slot :selected="selected" :selectedOption="selectedOption"></slot>
+        <slot :selected="capitalize(selected)" :selectedOption="selectedOption"></slot>
     </div>
 </template>

@@ -3,21 +3,30 @@ import { faUser } from '@fortawesome/free-solid-svg-icons';
 import { FontAwesomeIcon } from '@fortawesome/vue-fontawesome';
 
 const props = defineProps({
-    name: { type: String, default: 'Client' },
-    phone: { type: Number, default: null },
-    email: { type: String, default: null },
+    client: {
+        type: Object, default: () => { return { name: null, phone: null, email: null } }
+    },
+    selected: { type: Boolean, default: false },
 })
+
+const emits = defineEmits([
+    'selected'
+])
+
+const handleSelection = () => {
+    emits('selected', props.client.id)
+}
 
 </script>
 
 <template>
-    <div :class="'client-item' +
+    <div :class="'client-item ' + (props.selected ? 'selected ' : '') +
         'flex flex-row items-center gap-2 self-stretch! px-8 py-2'
         " @click="handleSelection">
 
         <FontAwesomeIcon :icon="faUser" size="2x" />
         <h1 class="text-xl!">
-            {{ props.name }}
+            {{ props.client.name }}
         </h1>
 
     </div>

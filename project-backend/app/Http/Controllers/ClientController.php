@@ -25,7 +25,7 @@ class ClientController extends Controller
         $data = $request->validate([
             'name'  => 'required|string',
             'email' => 'required|email|unique:clients',
-            'phone' => 'required|string',
+            'phone' => 'required|integer',
         ]);
 
         $client = Client::create($data);
@@ -78,7 +78,7 @@ class ClientController extends Controller
         ]);
 
         $client->providers()->attach(
-            $data['providerID'], 
+            $data['providerID'],
             [
                 'startDate' => $data['startDate'] ?? now(),
                 'isActive'  => $data['isActive']  ?? true,

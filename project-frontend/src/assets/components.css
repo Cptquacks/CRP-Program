@@ -83,6 +83,25 @@ button.notification-bell #counter {
     background-color: var(--color-red-600);
 }
 
+/* trash button component */
+
+button.trash-button {
+    transition: all .8s cubic-bezier(0.075, 0.82, 0.165, 1);
+
+    background-color: color-mix(in srgb, var(--vt-c-black-soft) 93%, var(--color-red-700));
+    padding: .5rem 1.8rem;
+    border-radius: 1.5mm;
+    border: 1px solid transparent;
+}
+
+button.trash-button:hover {
+    background-color: color-mix(in srgb, var(--vt-c-black-soft) 75%, var(--color-red-700));
+    border: 1px solid color-mix(in srgb, var(--vt-c-black-soft) 70%, var(--color-red-500));
+
+    color: var(--color-red-300);
+}
+
+
 
 /* client item component */
 div.client-item {

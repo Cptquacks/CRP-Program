@@ -21,7 +21,6 @@ class Client extends Model
     protected $casts = [
         'name'  => 'string' ,
         'email' => 'string' ,
-        'phone' => 'integer',
     ];
 
     public function providers(): BelongsToMany {

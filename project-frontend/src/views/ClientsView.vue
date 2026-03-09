@@ -9,6 +9,16 @@ import { FontAwesomeIcon } from '@fortawesome/vue-fontawesome';
 import { faSadCry } from '@fortawesome/free-solid-svg-icons';
 
 const clientsArray = ref([])
+const selectedClients = ref(new Set())
+
+const handleSelection = (id) => {
+    if (selectedClients.value.delete(id)) {
+        selectedClients.value.pop(id)
+        return
+    }
+    selectedClients.value.add(id)
+
+}
 
 const fetchClients = async () => {
     await axios.get('/clients')
@@ -16,6 +26,25 @@ const fetchClients = async () => {
         .catch(error =>
             console.error('Error fetching clients:', error)
         )
+
+}
+
+const deleteClients = () => {
+    if (selectedClients.value.length === 0) return;
+    console.table(selectedClients.value)
+
+    selectedClients.value.forEach(async client => {
+        await axios.delete(`/clients/${client}`)
+            .then(res => {
+                if (res.status !== 200) {
+                    return;
+                }
+                fetchClients()
+            })
+            .catch(error =>
+                console.error('Error fetching clients:', error)
+            )
+    })
 }
 
 onMounted(() => {
@@ -26,7 +55,7 @@ onMounted(() => {
 
 <template>
     <main class="flex flex-row justify-between w-max h-min!">
-        <ItemsList class="flex-1 px-30! py-4">
+        <ItemsList class="flex-1 px-30! py-4" @delete-clicked="deleteClients">
 
             <div class="not-found
             flex flex-col items-center justify-center
@@ -36,7 +65,8 @@ onMounted(() => {
             </div>
 
             <ClientItem class="client-item flex lfex-row p-4!" v-for="client in clientsArray" :key="client.id"
-                :name="client.name" :email="client.email" :phone="client.phone" />
+                :client="client" :selected="selectedClients.has(client.id)" @selected="handleSelection" />
+
         </ItemsList>
         <ClientForm @client-submited="fetchClients" />
     </main>

@@ -48,7 +48,7 @@ class ProviderController extends Controller
         $data   = $request->validate([
             'name'  => 'required|string',
             'email' => 'required|unique:providers,email,' . $provider->id,
-            'phone' => 'required|string',
+            'phone' => 'required|integer',
         ]);
 
         $provider->update($data);

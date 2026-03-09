@@ -20,7 +20,6 @@ class Provider extends Model
     protected $casts = [
         'name'  => 'string' ,
         'email' => 'string' ,
-        'phone' => 'integer',
     ];
 
     public function clients(): BelongsToMany {
