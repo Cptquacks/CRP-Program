@@ -26,6 +26,14 @@ const handleSelection = (id) => {
     relationsSelected.value.add(id)
 }
 
+const handleDeletion = () => {
+    emits('delete-relations', props.data.id, relationsSelected.value)
+}
+
+const emits = defineEmits([
+    'delete-relations'
+])
+
 </script>
 <template>
     <div :class="'relation-item ' + 'flex flex-col items-start gap-2 self-stretch! px-4 py-2'">
@@ -53,7 +61,7 @@ const handleSelection = (id) => {
                     <p class="opacity-50">Relations: {{ props.data.clients.length }}</p>
                 </div>
 
-                <button class="normal rounded-full p-1" @click="handleExpand">
+                <button v-if="props.data.clients.length !== 0" class="normal rounded-full p-1" @click="handleExpand">
                     <FontAwesomeIcon :icon="(relationsExpanded ? faMinus : faEllipsisH)" size="lg" />
                 </button>
 
@@ -63,7 +71,7 @@ const handleSelection = (id) => {
                 <ListItem class="listed-item flex flex-row p-4!" v-for="client in props.data.clients" :key="client.id"
                     :data="client" :selected="relationsSelected.has(client.id)" @selected="handleSelection" />
 
-                <button class="trash-button self-end mt-4!">
+                <button class="trash-button self-end mt-4!" @click="handleDeletion">
                     <FontAwesomeIcon :icon="faTrash" size="xl" />
                 </button>
             </div>
