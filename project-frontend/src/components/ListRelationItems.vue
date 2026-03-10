@@ -61,15 +61,22 @@ const emits = defineEmits([
     <div class="relation-item
     flex flex-col items-start gap-2 self-stretch! px-4 py-2 shadow-sm">
 
-        <div class="flex flex-row items-center gap-3">
+        <div class="flex flex-row items-center w-full! gap-3">
 
-            <FontAwesomeIcon :icon="faStore" size="2x" />
+            <FontAwesomeIcon class="px-1" :icon="faStore" size="2x" />
 
-            <div class="flex flex-col">
+            <div class="flex w-full flex-col">
 
-                <h1 class="text-xl!">
-                    {{ props.data.name }}
-                </h1>
+                <div class="flex flex-row justify-between self-stretch items-start">
+
+                    <h1 class="text-xl!">
+                        {{ props.data.name }}
+                    </h1>
+
+                    <p class="opacity-50">
+                        {{ props.data.area || 'No area designed' }}
+                    </p>
+                </div>
                 <p class="opacity-50">
                     {{ props.data.email }}
                 </p>
@@ -100,7 +107,8 @@ const emits = defineEmits([
             <div v-if="relationsExpanded" class="flex flex-col self-stretch mt-4! gap-1">
 
                 <ListItem class="listed-item flex flex-row p-4!" v-for="client in props.data.clients" :key="client.id"
-                    :data="client" :selected="relationsSelected.has(client.id)" @item-selected="handleSelection" />
+                    :data="client" :selected="relationsSelected.has(client.id)" :providerID="props.data.id"
+                    @item-selected="handleSelection" />
 
                 <button class="trash-button self-end mt-4!" @click="handleDeletion">
                     <FontAwesomeIcon :icon="faTrash" size="xl" />

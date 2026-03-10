@@ -46,7 +46,7 @@ const deleteClients = () => {
 
         await axios.delete(`/providers/${client}`)
             .then(res => {
-                if (res.status !== 200) return;
+                if (![200, 201].includes(res.status)) return;
                 fetchProviders()
             })
             .catch(error =>

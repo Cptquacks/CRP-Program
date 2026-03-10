@@ -82,7 +82,7 @@ class ClientController extends Controller
 
             return response()->json([
                 'message' => 'This relation alredy exists'
-            ], 422);
+            ], 409);
         }
 
         $client->providers()->attach(

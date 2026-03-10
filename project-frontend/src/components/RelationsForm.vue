@@ -12,6 +12,8 @@ const alertStore = useAlertStore()
 const formData = ref({
     providerKey: null,
     clientKey: null,
+    startDate: null,
+    isActive: true,
 })
 
 // we should have this two data arrays
@@ -60,13 +62,11 @@ const submitForm = () => {
     // an URL parameter and the provider with the request
     axios.post(`/clients/${formData.value.clientKey}/providers`, {
         'providerID': formData.value.providerKey,
-        'startDate': new Date(),
-        'isActive': true
+        'startDate': formData.value.startDate || new Date(),
+        'isActive': formData.value.isActive
     })
         .then(res => {
-            if (res.status !== 200) {
-                console.error(res)
-            }
+            if (![200, 201].includes(res.status)) return;
 
             // if the response was 200 (OK) then we fetch
             // again the data to update the form, emit an
@@ -79,12 +79,21 @@ const submitForm = () => {
                 providerKey: null,
             }
         })
-        .catch(error =>
+        .catch(error => {
+            if (error.status === 409) {
+                alertStore.showAlert(
+                    'This relation was alredy created:',
+                    error,
+                    'warn'
+                )
+                return
+            }
             alertStore.showAlert(
                 'An error has ocurred while creating client relations:',
                 error,
                 'error'
             )
+        }
         )
 }
 
@@ -131,6 +140,15 @@ const emits = defineEmits([
 
             </select>
 
+        </div>
+
+        <div class="flex w-full items-center justify-center">
+            <input v-model="formData.startDate" type="date" :placeholder="new Date()">
+        </div>
+
+        <div class="flex w-full items-center justify-center gap-2">
+            <input v-model="formData.isActive" type="checkbox" :placeholder="new Date()">
+            <p class="font-bold!">Active relation</p>
         </div>
 
         <button class="normal rounded-full px-8 py-0.5 font-bold!">

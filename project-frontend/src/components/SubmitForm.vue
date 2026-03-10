@@ -1,7 +1,7 @@
 <script setup>
 import axios from 'axios';
 
-import { faEnvelope, faPhone, faUser } from '@fortawesome/free-solid-svg-icons';
+import { faBriefcase, faEnvelope, faPhone, faUser } from '@fortawesome/free-solid-svg-icons';
 import { FontAwesomeIcon } from '@fortawesome/vue-fontawesome';
 import { ref } from 'vue';
 import { useAlertStore } from '@/stores/alert';
@@ -21,6 +21,7 @@ const formData = ref({
     name: '',
     phone: '',
     email: '',
+    area: '',
 })
 
 const submitForm = async () => {
@@ -29,7 +30,7 @@ const submitForm = async () => {
     // the form data as JSON data
     await axios.post(`/${props.url}`, formData.value)
         .then(res => {
-            if (res.status !== 200) return
+            if (![200, 201].includes(res.status)) return
 
             // then if the response is OK (status code 200)
             // we emit an event for the frontend to update and
@@ -40,6 +41,7 @@ const submitForm = async () => {
                 name: '',
                 phone: '',
                 email: '',
+                area: '',
             }
         })
         .catch(error =>
@@ -85,6 +87,13 @@ const emits = defineEmits([
 
             <FontAwesomeIcon :icon="faPhone" size="xl" />
             <input v-model="formData.phone" type="tel" :placeholder="props.title + ' phone'" required>
+
+        </div>
+
+        <div v-if="props.title.toLocaleLowerCase() === 'provider'" class="flex flex-row gap-1! items-center">
+
+            <FontAwesomeIcon :icon="faBriefcase" size="xl" />
+            <input v-model="formData.area" type="text" :placeholder="props.title + ' work field'" required>
 
         </div>
 

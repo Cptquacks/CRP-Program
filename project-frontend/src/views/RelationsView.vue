@@ -34,7 +34,7 @@ const deleteRelations = (provider, relations) => {
     relations.forEach(async relation => {
         await axios.post(`/clients/${relation}/providers/${provider}`)
             .then(res => {
-                if (res.status !== 200) return
+                if (![200, 201].includes(res.status)) return
 
                 fetchProviders()
             })

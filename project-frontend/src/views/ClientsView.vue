@@ -59,7 +59,7 @@ const deleteClients = () => {
         // the selected clients
         await axios.delete(`/clients/${client}`)
             .then(res => {
-                if (res.status !== 200) return;
+                if (![200, 201].includes(res.status)) return;
 
                 fetchClients() // if the response is ok we update the frontend
             })
