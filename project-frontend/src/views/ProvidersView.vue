@@ -10,6 +10,10 @@ import ListItem from '@/components/ListItem.vue';
 import { useAlertStore } from '@/stores/alert';
 
 const alertStore = useAlertStore()
+
+// The full documentation of this view can be found on ClientsView.vue
+// at ./project-frontend/src/views/ClientsCiew.vue as it is similar
+// to that component. Please go check it if it is any doubt present
 const providersArray = ref([])
 const selectedProviders = ref(new Set())
 
@@ -32,8 +36,6 @@ const fetchProviders = async () => {
                 'error'
             )
         )
-
-    console.table(providersArray.value)
 }
 
 const deleteClients = () => {
@@ -41,11 +43,10 @@ const deleteClients = () => {
     console.table(selectedProviders.value)
 
     selectedProviders.value.forEach(async client => {
+
         await axios.delete(`/providers/${client}`)
             .then(res => {
-                if (res.status !== 200) {
-                    return;
-                }
+                if (res.status !== 200) return;
                 fetchProviders()
             })
             .catch(error =>
@@ -65,20 +66,25 @@ onMounted(() => {
 </script>
 <template>
     <main class="flex flex-row justify-between w-max h-min!">
+
         <ItemsList class="flex-1 px-30! py-4" title="Providers" @delete-clicked="deleteClients">
 
             <div class="not-found
             flex flex-col items-center justify-center
             p-6 bg-(--vt-c-black-soft) rounded-2xl" v-if="providersArray.length === 0">
+
                 <FontAwesomeIcon :icon="faSadCry" size="2x" />
                 <h3 class="text-2xl">Could not display items.</h3>
+
             </div>
 
             <ListItem class="listed-item flex lfex-row p-4!" v-for="provider in providersArray" :key="provider.id"
                 :data="provider" :provider="true" :selected="selectedProviders.has(provider.id)"
-                @selected="handleSelection" />
+                @item-selected="handleSelection" />
 
         </ItemsList>
+
         <SubmitForm :title="'Provider'" :url="'providers'" @form-submited="fetchProviders" />
+
     </main>
 </template>

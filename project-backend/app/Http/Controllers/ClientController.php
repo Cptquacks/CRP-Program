@@ -97,6 +97,13 @@ class ClientController extends Controller
     }
 
     public function detachProvider(Client $client, Provider $provider) {
+        if (!$client->providers()->where('provider_id', $provider->id)->exists()) {
+
+            return response()->json([
+                'message' => 'Relation not found'
+            ], 404);
+        }
+
         $client->providers()->detach($provider->id);
         return response()->json(['message' => 'Relation deleted']);
     }

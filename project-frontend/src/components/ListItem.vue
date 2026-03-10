@@ -6,33 +6,44 @@ const props = defineProps({
     data: {
         type: Object, default: () => { return { name: null, phone: null, email: null } }
     },
+
     provider: { type: Boolean, default: false },
     selected: { type: Boolean, default: false },
 })
 
 const emits = defineEmits([
-    'selected'
+    'item-selected'
 ])
 
 const handleSelection = () => {
-    emits('selected', props.data.id)
+    emits('item-selected', props.data.id)
 }
 
 </script>
 
 <template>
     <div :class="'listed-item ' + (props.selected ? 'selected ' : '') +
-        'flex flex-row items-center gap-2 self-stretch! px-8 py-2'
+        'flex flex-row items-center gap-2 self-stretch! px-8 py-2 shadow-sm'
         " @click="handleSelection">
 
-        <FontAwesomeIcon :icon="(props.provider ? faStore : faUser)" size="2x" />
-        <div class="flex flex-col">
-            <h1 class="text-xl!">
+        <FontAwesomeIcon class="px-2" :icon="(props.provider ? faStore : faUser)" size="3x" />
+
+        <div class="flex flex-col ">
+
+            <h1 class="text-xl! font-semibold!">
                 {{ props.data.name }}
             </h1>
-            <p class="opacity-50">
-                {{ props.data.email }}
-            </p>
+
+            <div class="flex flex-col gap-0!">
+                <p class="opacity-50">
+                    {{ props.data.email }}
+                </p>
+
+                <p class="opacity-30 text-xs">
+                    {{ props.data.phone }}
+                </p>
+            </div>
+
         </div>
 
     </div>

@@ -13,12 +13,13 @@ button.normal {
     transition: all .8s cubic-bezier(0.075, 0.82, 0.165, 1);
     background-color: color-mix(in srgb, var(--color-green-300), transparent 80%);
     border: 1px solid transparent;
+    box-shadow: var(--shadow-sm);
 }
 
 button.normal:hover {
     background-color: color-mix(in srgb, var(--color-green-300), transparent 65%);
     border: 1px solid color-mix(in srgb, var(--color-green-300), transparent 70%);
-    box-shadow: var(--shadow-xs), var(--shadow-xl);
+    box-shadow: var(--shadow-lg)
 }
 
 /* side menu buttons */

@@ -7,16 +7,27 @@ import { onMounted, ref } from 'vue';
 
 
 const alertStore = useAlertStore()
+
+// default data
 const formData = ref({
     providerKey: null,
     clientKey: null,
 })
 
+// we should have this two data arrays
+// to fetch the names and data to create a new relation
 const clientsArray = ref([])
 const providersArray = ref([])
 
 
 const fetchData = async () => {
+
+    /*
+        as the function name intends
+        this piece of code fetchs
+        the backend data for the relation form
+     */
+
     await axios.get('/clients')
         .then(res => clientsArray.value = res.data)
         .catch(error =>
@@ -26,6 +37,7 @@ const fetchData = async () => {
                 'error'
             )
         )
+
     await axios.get('/providers')
         .then(res => providersArray.value = res.data)
         .catch(error =>
@@ -38,8 +50,14 @@ const fetchData = async () => {
 }
 
 const submitForm = () => {
+
+    // we should check none of them is null or undefined
+    // as JS docs say "a !variable instruction is the checking of at least 3 states [false, null, undefined]"
     if (!formData.value.providerKey || !formData.value.clientKey) return;
 
+    // and then we can post to the api route for creating
+    // as new relation where we get the client data with
+    // an URL parameter and the provider with the request
     axios.post(`/clients/${formData.value.clientKey}/providers`, {
         'providerID': formData.value.providerKey,
         'startDate': new Date(),
@@ -49,8 +67,13 @@ const submitForm = () => {
             if (res.status !== 200) {
                 console.error(res)
             }
+
+            // if the response was 200 (OK) then we fetch
+            // again the data to update the form, emit an
+            // event and set the defaults as null on the form fields
             fetchData()
             emits('form-submited')
+
             formData.value = {
                 clientKey: null,
                 providerKey: null,
@@ -76,27 +99,43 @@ const emits = defineEmits([
 </script>
 
 <template>
-    <form @submit.prevent="submitForm" class="flex flex-col bg-(--vt-c-black-soft) gap-3! h-min items-center">
+    <form @submit.prevent="submitForm" class="flex flex-col bg-(--vt-c-black-soft) gap-3! h-min items-center shadow-sm">
+
         <h1 class="font-bold! text-2xl mb-1.5!">Relations form</h1>
 
         <div class="flex flex-row justify-between items-center self-stretch">
+
+            <!--
+            See, those two option elements with a v-for statement are just
+            loops that iterate over the request to create each option based
+            on a real data piece
+            -->
+
             <select v-model="formData.clientKey" name="relations" id="relations-panel">
+
                 <option :value="null">None</option>
                 <option v-for="client in clientsArray" :key="client.id" :value="client.id">
                     {{ client.name }}
                 </option>
+
             </select>
 
             <FontAwesomeIcon :icon="faArrowRight" size="1x" />
 
             <select v-model="formData.providerKey" name="relations" id="relations-panel">
+
                 <option :value="null">None</option>
                 <option v-for="provider in providersArray" :key="provider.id" :value="provider.id">
                     {{ provider.name }}
                 </option>
+
             </select>
+
         </div>
 
-        <button class="normal rounded-full px-8 py-0.5 font-bold!">Create new relation</button>
+        <button class="normal rounded-full px-8 py-0.5 font-bold!">
+            Create new relation
+        </button>
+
     </form>
 </template>

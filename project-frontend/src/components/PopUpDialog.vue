@@ -7,8 +7,8 @@ import { ref, watch } from 'vue';
 
 const props = defineProps({
     visible: { type: Boolean, default: false },
+    type: { type: String, default: 'error' },
 
-    type: { type: String, default: null },
     title: { type: String, default: 'Dialog title' },
     body: { type: String, default: 'Empty' },
 })
@@ -16,31 +16,40 @@ const props = defineProps({
 const alertStore = useAlertStore()
 
 const dialogType = ref({
-    icon: 'fa-ban',
-    style: 'error'
+    icon: 'ban',
+
+    // As referenced in the switch statement
+    // this is the 'type of style' store
+    style: 'error',
 })
 
+// as the name intends it is the
+// 'is this content on clipboard?' checker
 const isCopied = ref(false)
 
 const setType = (value) => {
+    // This state should switch the styles based on
+    // the type of dialog
+
     switch (value || props.type) {
+
         case 'error':
             dialogType.value = {
-                icon: 'fa-ban',
+                icon: 'ban',
                 style: 'error'
             }
             break;
 
         case 'warn':
             dialogType.value = {
-                icon: 'fa-exclamation-triangle',
+                icon: 'exclamation-triangle',
                 style: 'warn'
             }
             break;
 
         case 'info':
             dialogType.value = {
-                icon: 'fa-exclamation',
+                icon: 'exclamation',
                 style: 'info'
             }
             break;
@@ -48,7 +57,7 @@ const setType = (value) => {
 
         default:
             dialogType.value = {
-                icon: 'fa-ban',
+                icon: 'ban',
                 style: 'error'
             }
             break;
@@ -58,8 +67,11 @@ const setType = (value) => {
 const closeDialog = () => { alertStore.hideAlert() }
 
 const handleCopy = async () => {
-    await navigator.clipboard.writeText(props.body)
+    await navigator.clipboard.writeText(props.body) // i should add a feature check :/
     isCopied.value = true
+
+    // this timeout will return the icon to faCopy
+    // as referenced later on the code
     setTimeout(() => { isCopied.value = false }, 1000)
 }
 
@@ -72,6 +84,7 @@ watch(() => props.type, (newtype) => {
 
 <template>
     <Teleport to="body">
+
         <section v-if="props.visible"
             class="fixed inset-0 flex bg-black/50 backdrop-blur-sm items-center justify-center">
 
@@ -80,7 +93,7 @@ watch(() => props.type, (newtype) => {
                 ' gap-4 p-4 px-6 text-white rounded-lg'">
 
                 <div class="flex flex-row items-center gap-1">
-                    <FontAwesomeIcon :icon="dialogType.icon" size="2x" />
+                    <FontAwesomeIcon :icon="['fas', dialogType.icon]" size="2x" />
                     <h1 class="text-2xl font-bold!">{{ props.title }}</h1>
                 </div>
 
@@ -89,13 +102,20 @@ watch(() => props.type, (newtype) => {
                 </p>
 
                 <div class="absolute flex flex-row self-end bottom-0 my-2! gap-2">
+
                     <button class="px-1 rounded-sm">
                         <FontAwesomeIcon :icon="(isCopied ? faCheck : faCopy)" size="lg" @click="handleCopy" />
                     </button>
-                    <button class="px-4 py-1 rounded-sm font-bold!" @click="closeDialog">Accept</button>
+
+                    <button class="px-4 py-1 rounded-sm font-bold!" @click="closeDialog">
+                        Accept
+                    </button>
+
                 </div>
+
             </dialog>
 
         </section>
+
     </Teleport>
 </template>
