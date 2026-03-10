@@ -1,5 +1,4 @@
 <script setup>
-import HamburguerMenuButton from './HamburguerMenuButton.vue';
 
 </script>
 
@@ -10,7 +9,6 @@ import HamburguerMenuButton from './HamburguerMenuButton.vue';
         </h2>
 
         <div>
-            <HamburguerMenuButton />
         </div>
     </nav>
 </template>

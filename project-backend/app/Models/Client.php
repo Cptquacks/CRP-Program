@@ -18,11 +18,6 @@ class Client extends Model
         'phone',
     ];
 
-    protected $casts = [
-        'name'  => 'string' ,
-        'email' => 'string' ,
-    ];
-
     public function providers(): BelongsToMany {
         return $this
             ->belongsToMany(Provider::class, 'client_provider')

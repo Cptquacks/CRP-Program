@@ -24,6 +24,7 @@ class ProviderController extends Controller
             'name'  => 'required|string',
             'email' => 'required|email|unique:providers',
             'phone' => 'required|string',
+            'area'  => 'required|string',
         ]);
 
         $provider = Provider::create($data);
