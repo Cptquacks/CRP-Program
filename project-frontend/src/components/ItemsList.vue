@@ -18,7 +18,7 @@ const handleDeletion = () => {
 </script>
 
 <template>
-    <div class="flex flex-col gap-4 m-5!">
+    <div class="flex flex-col gap-4 m-5">
 
         <div class="flex flex-row justify-between items-end!">
 
@@ -26,7 +26,7 @@ const handleDeletion = () => {
                 {{ props.title }}
             </h3>
 
-            <button class="trash-button" @click="handleDeletion" v-if="trashCan">
+            <button class="trash-button shadow-sm" @click="handleDeletion" v-if="trashCan">
                 <font-awesome-icon :icon="faTrash" size="lg" />
             </button>
 

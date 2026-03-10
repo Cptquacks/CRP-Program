@@ -30,7 +30,7 @@ button.side-menu {
     align-items: center;
 
     gap: .5rem;
-    width: -webkit-fill-available;
+    width: -webkit-fill-available !important;
     font-size: 20px;
     font-weight: 700;
 
@@ -50,33 +50,31 @@ button.side-menu.selected {
 
 
 /* notification bell component */
-button.notification-bell {
+button.navbar-item {
     transition: all .8s cubic-bezier(0.075, 0.82, 0.165, 1);
 
     background-color: var(--vt-c-black-mute);
-    padding: .3rem .5rem;
-    border-radius: 100%;
     border: 1px solid transparent;
 }
 
-button.notification-bell:hover {
+button.navbar-item:hover {
     border: 1px solid color-mix(in srgb, var(--vt-c-black-mute) 90%, white);
 }
 
-button.notification-bell.selected {
+button.navbar-item.selected {
     background-color: color-mix(in srgb, var(--color-green-300), transparent 80%);
     border: 1px solid color-mix(in srgb, var(--color-green-300), transparent 70%);
 }
 
-button.notification-bell #icon {
+button.navbar-item #icon {
     transition: all .5s cubic-bezier(0.075, 0.82, 0.165, 1);
 }
 
-button.notification-bell.selected #icon {
+button.navbar-item.selected #icon {
     transform: rotate(-15deg);
 }
 
-button.notification-bell #counter {
+button.navbar-item #counter {
     position: absolute;
     top: 1.4rem;
     right: .5rem;
@@ -207,4 +205,28 @@ dialog button {
 dialog button:hover {
     background-color: color-mix(in srgb, black 50%, transparent);
     border: 1px solid color-mix(in srgb, black 15%, transparent);
+}
+
+
+/* Responsiveness */
+
+@media (width <=930px) {
+
+    button.side-menu {
+        padding: .8rem 1rem !important;
+        overflow: hidden;
+        gap: 5rem;
+    }
+}
+
+@media (width <=450px) {
+    button.navbar-item {
+        display: flex;
+    }
+
+
+    form {
+        box-shadow: none;
+        border-radius: 0;
+    }
 }

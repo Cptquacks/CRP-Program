@@ -33,7 +33,7 @@ onMounted(() => {
 
     <div class="flex flex-row w-full h-full">
 
-        <SideMenu class="flex-[.23] flex flex-col! justify-start items-start bg-(--color-background-soft)"
+        <SideMenu class="flex-[.23] flex flex-col justify-start items-start bg-(--color-background-soft)"
             v-model="selectedOption">
 
             <MenuButton v-for="button in menuButtons" :key="button.label" :icon="button.icon" :label="button.label" />

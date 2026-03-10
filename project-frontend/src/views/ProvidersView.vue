@@ -18,8 +18,8 @@ const providersArray = ref([])
 const selectedProviders = ref(new Set())
 
 const handleSelection = (id) => {
-    if (selectedProviders.value.delete(id)) {
-        selectedProviders.value.pop(id)
+    if (selectedProviders.value.has(id)) {
+        selectedProviders.value.delete(id)
         return
     }
     selectedProviders.value.add(id)
@@ -65,9 +65,9 @@ onMounted(() => {
 
 </script>
 <template>
-    <main class="flex flex-row justify-between w-max h-min!">
+    <main class="flex flex-row justify-between w-max h-min">
 
-        <ItemsList class="flex-1 px-30! py-4" title="Providers" @delete-clicked="deleteClients">
+        <ItemsList class="flex-1 px-30 py-4" title="Providers" @delete-clicked="deleteClients">
 
             <div class="not-found
             flex flex-col items-center justify-center

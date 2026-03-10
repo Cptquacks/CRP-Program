@@ -33,3 +33,47 @@ a,
         padding: 0 2rem;
     }*/
 }
+
+@media (width <=930px) {
+    body {
+        overflow: hidden !important;
+    }
+
+    main {
+        height: 100dvh !important;
+        padding: 0rem 1rem;
+    }
+
+    main>div {
+        margin: 0 !important;
+        padding: 2rem 1rem !important;
+        overflow-y: scroll;
+    }
+
+    .side-menu {
+        transition: all .8s cubic-bezier(0.075, 0.82, 0.165, 1);
+        max-width: 3.5rem;
+        width: 100% !important;
+        overflow: hidden;
+    }
+
+}
+
+@media (width <=450px) {
+
+    main {
+        flex-direction: column;
+        justify-content: space-between !important;
+        padding: 0 !important;
+    }
+
+    main>div {
+        margin: 0 !important;
+        padding: 1rem;
+        overflow-y: scroll;
+    }
+
+    .side-menu {
+        max-width: 3.5rem;
+    }
+}

@@ -26,8 +26,8 @@ const handleSelection = (id) => {
 
     // nevermind this only checks if the id is in the list,
     // if it is, it is deleted, so it will not be selected to deletion
-    if (selectedClients.value.delete(id)) {
-        selectedClients.value.pop(id)
+    if (selectedClients.value.has(id)) {
+        selectedClients.value.delete(id)
         return
     }
 
@@ -80,9 +80,9 @@ onMounted(() => {
 </script>
 
 <template>
-    <main class="flex flex-row justify-between w-max h-min!">
+    <main class="flex flex-row justify-between w-max h-min">
 
-        <ItemsList class="flex-1 px-30! py-4" title="Clients" @delete-clicked="deleteClients">
+        <ItemsList class="flex-1 px-30 py-4" title="Clients" @delete-clicked="deleteClients">
 
             <div class="not-found
             flex flex-col items-center justify-center

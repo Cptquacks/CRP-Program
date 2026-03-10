@@ -55,9 +55,9 @@ onMounted(() => {
 </script>
 
 <template>
-    <main class="flex flex-row justify-between w-max h-min!">
+    <main class="flex flex-row justify-between w-max h-min">
 
-        <ItemsList class="flex-1 px-30! py-4" title="Relations" :trash-can="false">
+        <ItemsList class="flex-1 px-30 py-4" title="Relations" :trash-can="false">
 
             <div class="not-found
             flex flex-col items-center justify-center
