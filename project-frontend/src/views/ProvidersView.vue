@@ -7,7 +7,9 @@ import { FontAwesomeIcon } from '@fortawesome/vue-fontawesome';
 import { faSadCry } from '@fortawesome/free-solid-svg-icons';
 import SubmitForm from '@/components/SubmitForm.vue';
 import ListItem from '@/components/ListItem.vue';
+import { useAlertStore } from '@/stores/alert';
 
+const alertStore = useAlertStore()
 const providersArray = ref([])
 const selectedProviders = ref(new Set())
 
@@ -24,7 +26,11 @@ const fetchProviders = async () => {
     await axios.get('/providers')
         .then(res => providersArray.value = res.data)
         .catch(error =>
-            console.error('Error fetching clients:', error)
+            alertStore.showAlert(
+                'An error has ocurred while fetching clients:',
+                error,
+                'error'
+            )
         )
 
     console.table(providersArray.value)
@@ -43,7 +49,11 @@ const deleteClients = () => {
                 fetchProviders()
             })
             .catch(error =>
-                console.error('Error fetching clients:', error)
+                alertStore.showAlert(
+                    'An error has ocurred while fetching clients:',
+                    error,
+                    'error'
+                )
             )
     })
 }

@@ -4,12 +4,14 @@ import axios from 'axios';
 import { faEnvelope, faPhone, faUser } from '@fortawesome/free-solid-svg-icons';
 import { FontAwesomeIcon } from '@fortawesome/vue-fontawesome';
 import { ref } from 'vue';
+import { useAlertStore } from '@/stores/alert';
 
 const props = defineProps({
     title: { type: String, default: 'Not defined' },
     url: { type: String, default: null },
 })
 
+const alertStore = useAlertStore()
 const formData = ref({
     name: '',
     phone: '',
@@ -29,7 +31,11 @@ const submitForm = async () => {
             }
         })
         .catch(error =>
-            console.error(`An error ocurred when POST to /${props.url}:` + error)
+            alertStore.showAlert(
+                'An error has ocurred when trying to post to target url:',
+                error,
+                'error'
+            )
         )
 }
 

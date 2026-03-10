@@ -1,11 +1,12 @@
 <script setup>
+import { useAlertStore } from '@/stores/alert';
 import { faArrowRight } from '@fortawesome/free-solid-svg-icons';
 import { FontAwesomeIcon } from '@fortawesome/vue-fontawesome';
 import axios from 'axios';
 import { onMounted, ref } from 'vue';
 
 
-
+const alertStore = useAlertStore()
 const formData = ref({
     providerKey: null,
     clientKey: null,
@@ -19,12 +20,20 @@ const fetchData = async () => {
     await axios.get('/clients')
         .then(res => clientsArray.value = res.data)
         .catch(error =>
-            console.error('Error fetching clients:', error)
+            alertStore.showAlert(
+                'An error has ocurred while fetching clients:',
+                error,
+                'error'
+            )
         )
     await axios.get('/providers')
         .then(res => providersArray.value = res.data)
         .catch(error =>
-            console.error('Error fetching clients:', error)
+            alertStore.showAlert(
+                'An error has ocurred while fetching providers:',
+                error,
+                'error'
+            )
         )
 }
 
@@ -48,7 +57,11 @@ const submitForm = () => {
             }
         })
         .catch(error =>
-            console.error('Error creating relations:', error)
+            alertStore.showAlert(
+                'An error has ocurred while creating client relations:',
+                error,
+                'error'
+            )
         )
 }
 
