@@ -26,6 +26,41 @@ const formData = ref({
 
 const submitForm = async () => {
 
+    // We check for the existence of an entry with the same email key
+    const clientData = await axios.get(`/${props.url}`).then(res => {
+        return res.data.find(client => client.email === formData.value.email)
+    })
+
+    // Then if it exists we update the data on it
+    if (clientData) {
+
+        await axios.patch(`/${props.url}/${clientData.id}`, { ...formData.value, ...clientData })
+            .then(res => {
+                if (![200, 201].includes(res.status)) return
+
+                // then if the response is OK (status code 200)
+                // we emit an event for the frontend to update and
+                // we reset the fields
+                emits('form-submited')
+
+                formData.value = {
+                    name: '',
+                    phone: '',
+                    email: '',
+                    area: '',
+                }
+            })
+            .catch(error =>
+                alertStore.showAlert(
+                    'An error has ocurred when trying to post to target url:',
+                    error,
+                    'error'
+                )
+            )
+
+        return
+    }
+
     // We can post then, to the target url
     // the form data as JSON data
     await axios.post(`/${props.url}`, formData.value)

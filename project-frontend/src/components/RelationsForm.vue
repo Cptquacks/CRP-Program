@@ -12,7 +12,7 @@ const alertStore = useAlertStore()
 const formData = ref({
     providerKey: null,
     clientKey: null,
-    startDate: null,
+    startDate: new Date(),
     isActive: true,
 })
 
@@ -51,16 +51,49 @@ const fetchData = async () => {
         )
 }
 
-const submitForm = () => {
+const submitForm = async () => {
 
     // we should check none of them is null or undefined
     // as JS docs say "a !variable instruction is the checking of at least 3 states [false, null, undefined]"
     if (!formData.value.providerKey || !formData.value.clientKey) return;
 
+    // then we check if the relation alredy exists
+    const clientData = await axios.get(`/providers/${formData.value.providerKey}`)
+        .then(res => {
+            return res.data.clients.filter(
+                client => client.id === formData.value.clientKey
+            )
+        })
+
+    console.log(clientData)
+    if (clientData.length !== 0) {
+        await axios.patch(`/clients/${formData.value.clientKey}/providers`, {
+            'providerID': formData.value.providerKey,
+            'startDate': formData.value.startDate || new Date(),
+            'isActive': formData.value.isActive
+        })
+            .then(res => {
+                if (![200, 201].includes(res.status)) return
+
+                fetchData()
+                emits('form-submited')
+
+                formData.value = {
+                    clientKey: null,
+                    providerKey: null,
+                    startDate: new Date(),
+                    isActive: true,
+                }
+            })
+        return
+    }
+
+
+
     // and then we can post to the api route for creating
     // as new relation where we get the client data with
     // an URL parameter and the provider with the request
-    axios.post(`/clients/${formData.value.clientKey}/providers`, {
+    await axios.post(`/clients/${formData.value.clientKey}/providers`, {
         'providerID': formData.value.providerKey,
         'startDate': formData.value.startDate || new Date(),
         'isActive': formData.value.isActive
@@ -77,6 +110,8 @@ const submitForm = () => {
             formData.value = {
                 clientKey: null,
                 providerKey: null,
+                startDate: new Date(),
+                isActive: true,
             }
         })
         .catch(error => {
@@ -143,11 +178,11 @@ const emits = defineEmits([
         </div>
 
         <div class="flex w-full items-center justify-center">
-            <input v-model="formData.startDate" type="date" :placeholder="new Date()">
+            <input v-model="formData.startDate" type="date" placeholder="Starting date">
         </div>
 
         <div class="flex w-full items-center justify-center gap-2">
-            <input v-model="formData.isActive" type="checkbox" :placeholder="new Date()">
+            <input v-model="formData.isActive" type="checkbox">
             <p class="font-bold!">Active relation</p>
         </div>
 

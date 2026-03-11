@@ -27,12 +27,13 @@ const fetchProviders = async () => {
         )
 }
 
+
 const deleteRelations = (provider, relations) => {
     console.log(relations)
-    if (relations.length === 0 || !provider) return
+    if (relations.size === 0 || !provider) return
 
     relations.forEach(async relation => {
-        await axios.post(`/clients/${relation}/providers/${provider}`)
+        await axios.delete(`/clients/${relation}/providers/${provider}`)
             .then(res => {
                 if (![200, 201].includes(res.status)) return
 

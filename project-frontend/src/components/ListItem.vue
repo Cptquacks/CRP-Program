@@ -1,7 +1,7 @@
 <script setup>
 import { faCheck, faStore, faTimes, faUser } from '@fortawesome/free-solid-svg-icons';
 import { FontAwesomeIcon } from '@fortawesome/vue-fontawesome';
-import { ref } from 'vue';
+import { computed } from 'vue';
 
 const props = defineProps({
     data: {
@@ -13,7 +13,7 @@ const props = defineProps({
     selected: { type: Boolean, default: false },
 })
 
-const relations = ref(props.data.pivot)
+const relations = computed(() => props.data.pivot)
 
 const emits = defineEmits([
     'item-selected'
@@ -22,7 +22,6 @@ const emits = defineEmits([
 const handleSelection = () => {
     emits('item-selected', props.data.id)
 }
-console.table(relations.value)
 </script>
 
 <template>
@@ -56,8 +55,18 @@ console.table(relations.value)
 
         </div>
 
-        <FontAwesomeIcon v-if="props.providerID" class="px-2" :icon="(relations.isActive ? faCheck : faTimes)"
-            size="2x" />
+        <div v-if="props.providerID" class="flex flex-col gap-2">
+            <p class="flex flex-row items-center opacity-50">
+                Active
+                <FontAwesomeIcon class="px-1" :icon="(relations.isActive ? faCheck : faTimes)" size="sm" />
+            </p>
+
+            <p class="flex flex-col items-center justify-center text-xs opacity-30">
+                Started at
+                {{ relations.startDate.split('T')[0].split('-').join(' - ') }}
+            </p>
+
+        </div>
 
     </div>
 </template>
