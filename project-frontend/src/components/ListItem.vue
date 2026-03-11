@@ -63,7 +63,8 @@ const handleSelection = () => {
 
             <p class="flex flex-col items-center justify-center text-xs opacity-30">
                 Started at
-                {{ relations.startDate.split('T')[0].split('-').join(' - ') }}
+                <br />
+                {{ relations.startDate.split('T')[0] }}
             </p>
 
         </div>
