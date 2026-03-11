@@ -8,7 +8,9 @@ use Illuminate\Http\Request;
 
 class ClientProviderController extends Controller
 {
-
+    /*
+     *  This methods update a existent relation
+     */
     public function updateProvider(Request $request, Client $client) {
 
         $data = $request->validate([
@@ -35,6 +37,9 @@ class ClientProviderController extends Controller
         return response()->json(['message' => 'Relation updated', 'data' => $client->load('providers')]);
     }
 
+    /*
+     * This methods create a new relation in the pivot table
+     */
     public function attachProvider(Request $request, Client $client)
     {
         $data = $request->validate([
@@ -61,6 +66,9 @@ class ClientProviderController extends Controller
         return response()->json($client->load('providers'));
     }
 
+    /*
+     * This method deletes a existent relation in the pivot table
+     */
     public function detachProvider(Client $client, Provider $provider) {
         if (!$client->providers()->where('provider_id', $provider->id)->exists()) {
 

@@ -65,8 +65,10 @@ const submitForm = async () => {
             )
         })
 
-    console.log(clientData)
+    // if the relation exists
     if (clientData.length !== 0) {
+
+        // we patch the relation with the new data from the request
         await axios.patch(`/clients/${formData.value.clientKey}/providers`, {
             'providerID': formData.value.providerKey,
             'startDate': formData.value.startDate || new Date(),
@@ -75,6 +77,7 @@ const submitForm = async () => {
             .then(res => {
                 if (![200, 201].includes(res.status)) return
 
+                // then set the defaults again
                 fetchData()
                 emits('form-submited')
 
